@@ -1,5 +1,5 @@
 require('dotenv').config({
-    path: process.env.NODE_ENV === 'production' ? '.env.production' ?? '.env.dev' : '.env.local'
+    path: process.env.NODE_ENV === 'production' ? '.env.production' : '.env.dev'
 });
 
 const express = require("express");

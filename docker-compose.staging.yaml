@@ -24,10 +24,10 @@ services:
   api:
     build:
       context: ./server
-      dockerfile: Dockerfile-dev
+      dockerfile: Dockerfile.staging
     container_name: ApiServer
     env_file:
-      - ./server/.env.dev
+      - ./server/.env.staging
     ports:
       - "5000:5000"
     labels:
@@ -38,7 +38,7 @@ services:
     depends_on:
       - db
     environment:
-      NODE_ENV: dev
+      NODE_ENV: staging
 
   app:
     build:
@@ -62,7 +62,7 @@ services:
     image: postgres:16
     container_name: RecipesDB
     env_file:
-      - ./server/.env.dev
+      - ./server/.env.staging
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./server/init:/docker-entrypoint-initdb.d
