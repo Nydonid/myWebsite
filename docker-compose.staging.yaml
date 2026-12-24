@@ -24,7 +24,7 @@ services:
   api:
     build:
       context: ./server
-      dockerfile: Dockerfile.staging
+      dockerfile: Dockerfile
     container_name: ApiServer
     env_file:
       - ./server/.env.staging
@@ -38,7 +38,7 @@ services:
     depends_on:
       - db
     environment:
-      NODE_ENV: staging
+      NODE_ENV: production
 
   app:
     build:

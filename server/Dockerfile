@@ -1,11 +1,4 @@
-# build stage
-FROM node:20-alpine AS builder
-
-WORKDIR /app
-
-COPY package*.json ./
-
-# production stage
+# One image for staging and production.
 FROM node:20-alpine
 
 WORKDIR /app
