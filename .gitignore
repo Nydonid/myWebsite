@@ -16,7 +16,7 @@ package-lock.json
 /client/.env.production
 
 # Build output
-# /client/build/
+/client/build/
 /client/dist/
 
 # Logs
