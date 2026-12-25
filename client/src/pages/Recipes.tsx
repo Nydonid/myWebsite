@@ -1,11 +1,11 @@
 import MyHeader from "../components/MyHeader";
-import React, { Fragment } from "react";
 import ListRecipes from "../components/ListRecipes";
 import MyFooter from "../components/MyFooter";
 
 function Recipes() {
     return (
         <div className="min-h-screen flex flex-col">
+            <meta name="robots" content="noindex" />
             <MyHeader />
             <main className="flex-grow flex flex-col items-center">
                 <div className="w-full max-w-4xl px-6 py-10 space-y-8">
