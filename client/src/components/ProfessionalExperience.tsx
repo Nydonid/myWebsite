@@ -1,8 +1,8 @@
 // src/components/portfolio/ProfessionalExperience.tsx
-import React from 'react';
+import EntryDetail, { Detail } from './EntryDetail';
 
-const experiences = [
-    { period: '08.2025 – Heute', role: 'Werkstudent Product Engineering - Digital Ecosystem', company: 'BELIMO Automation AG, Hinwil', logo: 'belimo-logo.png'},
+const experiences: { period: string; role: string; company: string; logo: string; details?: Detail[] }[] = [
+    { period: '08.2025 – Heute', role: 'Werkstudent Product Engineering - Digital Ecosystem', company: 'BELIMO Automation AG, Hinwil', logo: 'belimo-logo.png' },
     { period: '07.2024 – 12.2024', role: 'Studentische Aushilfe - Environmental Sensing Technology', company: 'BELIMO Automation AG, Hinwil', logo: 'belimo-logo.png' },
     { period: '07.2022 – 06.2023', role: 'Militärdienst Durchdiener als Informatikpionier - Gefreiter', company: 'Schweizer Armee', logo: 'ch-armee-logo.png' },
     { period: '08.2017 – 07.2021', role: 'Auszubildender Automatiker EFZ', company: 'EMS-Chemie AG, Domat/Ems', logo: 'ems-chemie-logo.jpg' },
@@ -17,7 +17,7 @@ const ProfessionalExperience = () => {
                     <tbody>
                         {experiences.map((exp, index) => (
                             <tr key={index}>
-                                <td className="w-0">
+                                <td className="w-0 align-top">
                                     <div className="avatar">
                                         <div className="mask mask-squircle h-12 w-12">
                                             <img src={exp.logo} alt={exp.company} />
@@ -25,9 +25,16 @@ const ProfessionalExperience = () => {
                                     </div>
                                 </td>
                                 <td>
-                                    <div className="text-sm opacity-60">{exp.period}</div>
-                                    <div className="font-normal">{exp.role}</div>
-                                    <div className="font-light">{exp.company}</div>
+                                    <div className="grid gap-2 md:grid-flow-col md:auto-cols-fr">
+                                        <div>
+                                            <div className="text-sm opacity-60">{exp.period}</div>
+                                            <div className="font-normal">{exp.role}</div>
+                                            <div className="font-light">{exp.company}</div>
+                                        </div>
+                                        {exp.details?.map((detail) => (
+                                            <EntryDetail key={detail.title} {...detail} />
+                                        ))}
+                                    </div>
                                 </td>
                             </tr>
                         ))}
