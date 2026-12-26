@@ -4,17 +4,19 @@ package-lock.json
 
 # Environment variables
 .env
-.env.local
+.env.dev
+.env.staging
 .env.production
 
 /server/.env.dev
+/server/.env.staging
 /server/.env.production
 
-/client/.env.local
+/client/.env.dev
 /client/.env.production
 
 # Build output
-# /client/build/
+/client/build/
 /client/dist/
 
 # Logs

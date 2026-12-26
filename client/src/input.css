@@ -22,6 +22,15 @@
         from { transform: translateY(0vh); }
         to { transform: translateY(100vh); }
     }
+    /* MyFooter memes: reveals the image from left to right */
+    .animate-build {
+        mask: linear-gradient(to right, black 40%, transparent 60%) 0 0 / 250% 100%;
+        animation: build 1.5s ease-out;
+    }
+    @keyframes build {
+        from { mask-position: 100% 0; }
+        to { mask-position: 0 0; }
+    }
     .animate-blink { animation: blink 1s step-start infinite; }
     @keyframes blink {
         0%, 100% { opacity: 1; }

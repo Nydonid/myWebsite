@@ -1,0 +1,4 @@
+# Never bake env files into images: containers get their config
+# only from the compose file (env_file / environment).
+.env*
+node_modules

@@ -1,0 +1,5 @@
+# Never bake env files into images: the client build gets its config
+# only from the compose build arg (REACT_APP_API_URL).
+.env*
+node_modules
+build

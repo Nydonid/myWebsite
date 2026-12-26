@@ -30,44 +30,38 @@ git clone https://github.com/Nydonid/myWebsite.git
 cd myWebsite
 ```
 
-### 2. Client Setup
+### 2. Environment files
 
-Navigate to the client directory, install dependencies, and start the development server.
+Each environment uses exactly its own file. Copy the matching `.env.example` and fill it in (all real env files are gitignored):
 
-```bash
-cd client
-npm install
-npm start
-```
+| Environment | Started with | Server file | Client |
+|---|---|---|---|
+| local dev | `make dev` | `server/.env.dev` | `client/.env.dev` |
+| local staging | `docker-compose.staging.yaml` | `server/.env.staging` | build arg in compose |
+| production | `docker-compose.prod.yaml` | `server/.env.production` | build arg in compose |
 
-The client application will run on `http://localhost:3000`.
+Docker images never contain env files (`.dockerignore`); containers get their config only from the compose file.
 
-### 3. Server Setup
+### 3. Database
 
-Navigate to the server directory, install dependencies, and start the development server.
+Local development expects a PostgreSQL instance on `localhost:5432` (database `recipes_db`). Start it yourself before running the app.
 
-```bash
-cd server
-npm install
-# Create a .env file based on .env.example
-# For development, you can run:
-npm run dev
-# Or directly:
-node index.js
-```
-
-The server API will run on `http://localhost:5000`.
-
-### 4. Database Setup (Local Docker)
-
-For local development, you can run the PostgreSQL database using Docker Compose.
+### 4. Run everything
 
 ```bash
-# From the project root directory
-docker-compose up db
+make install   # once: npm install in server and client
+make dev       # api on http://localhost:5000 + client on http://localhost:3000
 ```
 
-This will start a PostgreSQL container on `http:localhost:5432`.
+Ctrl+C stops both. `make api` and `make web` start them separately.
+
+### 5. Local staging (containerized)
+
+```bash
+docker-compose -f docker-compose.staging.yaml up --build
+```
+
+This builds Traefik, API, client and a PostgreSQL container using `server/.env.staging`.
 
 ## Deployment (on a host VM)
 
