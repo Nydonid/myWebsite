@@ -2,6 +2,7 @@
 import React from 'react';
 
 const volunteer = [
+    { period: '2026 - Heute', role: 'Studierendenvertreter', organization: 'Studiengang Informatik', logo: 'OST-logo.jpg' },
     { period: '2026 - Heute', role: 'Vize-Präsident', organization: 'Fachschaft Informatik', logo: 'fachschaft-logo.png' },
     { period: '2026 - Heute', role: 'Vorstandsmitglied', organization: 'CEVI Samedan / Oberengadin', logo: 'cevi-logo.png' },
     { period: '2019 – 2025', role: 'Abteilungsleiter J+S', organization: 'CEVI Samedan / Oberengadin', logo: 'cevi-logo.png' },
@@ -11,7 +12,7 @@ const volunteer = [
 const Volunteer = () => {
     return (
         <article className="space-y-4">
-            <h2 className="text-xl font-semibold text-primary">Ehrenamtlich</h2>
+            <h2 className="text-xl font-semibold text-primary">Neben- und ehrenamtliche Tätigkeiten</h2>
             <div className="grid grid-cols-1 gap-4 border-2 border-base-300 rounded-lg p-1 dark:border-none dark:bg-base-200">
                 <table className="table">
                     <tbody>
