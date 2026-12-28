@@ -30,19 +30,19 @@ const Education = () => {
                     <tbody>
                     {education.map((edu, index) => (
                         <tr key={index}>
-                            <td className="w-0 align-top">
-                                <div className="avatar">
-                                    <div className="mask mask-squircle h-12 w-12">
-                                        <img src={edu.logo} alt={edu.institution} />
-                                    </div>
-                                </div>
-                            </td>
                             <td>
                                 <div className="grid gap-2 md:grid-flow-col md:auto-cols-fr">
-                                    <div>
-                                        <div className="text-sm opacity-60">{edu.period}</div>
-                                        <div className="font-normal">{edu.degree}</div>
-                                        <div className="font-light">{edu.institution}</div>
+                                    <div className="flex items-start gap-8">
+                                        <div className="avatar shrink-0">
+                                            <div className="mask mask-squircle h-12 w-12">
+                                                <img src={edu.logo} alt={edu.institution} />
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div className="text-sm opacity-60">{edu.period}</div>
+                                            <div className="font-normal">{edu.degree}</div>
+                                            <div className="font-light">{edu.institution}</div>
+                                        </div>
                                     </div>
                                     {edu.details?.map((detail) => (
                                         <EntryDetail key={detail.title} {...detail} />

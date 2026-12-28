@@ -8,7 +8,7 @@ services:
       - "443:443"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
-      - ./acme.json:/acme.json
+      - traefik-acme:/acme
     command:
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false
@@ -19,13 +19,14 @@ services:
       - --certificatesresolvers.le.acme.httpchallenge=true
       - --certificatesresolvers.le.acme.httpchallenge.entrypoint=web
       - --certificatesresolvers.le.acme.email=mattiastettler@bluewin.ch
-      - --certificatesresolvers.le.acme.storage=/acme.json
+      - --certificatesresolvers.le.acme.storage=/acme/acme.json
 
   api:
     build:
       context: ./server
       dockerfile: Dockerfile
     container_name: ApiServer
+    restart: unless-stopped
     env_file:
       - ./server/.env.production
     ports:
@@ -65,6 +66,7 @@ services:
   db:
     image: postgres:16
     container_name: RecipesDB
+    restart: unless-stopped
     env_file:
       - ./server/.env.production
     volumes:
